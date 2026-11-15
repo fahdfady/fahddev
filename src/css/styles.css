@@ -397,6 +397,35 @@ main {
   min-width: 0;
 }
 
+.bookmark-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.2rem;
+  row-gap: 0.125rem;
+  align-items: center;
+}
+
+.bookmark-link .bookmark-title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  text-align: start;
+}
+
+.bookmark-link .bookmark-url {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.bookmark-link .link-favicon {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  width: 1em;
+  height: 1em;
+  border-radius: 2px;
+}
+
 .bookmark-item:hover {
   color: var(--purple-500);
   background-color: transparent;

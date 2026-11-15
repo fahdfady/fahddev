@@ -13,6 +13,25 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("public");
     eleventyConfig.addPassthroughCopy("CNAME");
 
+    // Add favicons next to bookmark links (downloaded and inlined at build time)
+    eleventyConfig.addTransform("bookmark-favicons", async function (content) {
+        if (!["/", "/bookmarks/"].includes(this.page.url)) return content;
+
+        const [{ rehype }, { default: rehypeLinkFavicons }] = await Promise.all([
+            import("rehype"),
+            import("rehype-link-favicons")
+        ]);
+
+        const file = await rehype()
+            .use(rehypeLinkFavicons, {
+                size: 16,
+                filter: (link) => String(link.properties.className ?? "").includes("bookmark-link")
+            })
+            .process(content);
+
+        return String(file);
+    });
+
     // Date formatting filter
     eleventyConfig.addFilter("dateFormat", (dateObj) => {
         return new Date(dateObj).toLocaleDateString('en-US', {

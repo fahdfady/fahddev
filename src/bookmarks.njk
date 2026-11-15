@@ -13,7 +13,7 @@ description: Things that caught my interest that I think you would like too.
   <section aria-label="bookmarks">
     <div class="bookmarks-list">
       {% for bookmark in bookmarks %}
-      <a href="{{ bookmark.url }}" class="bookmark-item" target="_blank" rel="noopener noreferrer">
+      <a href="{{ bookmark.url }}" class="bookmark-item bookmark-link" target="_blank" rel="noopener noreferrer">
         <span class="bookmark-title">{{ bookmark.title }}</span>
         <span class="bookmark-url">{{ bookmark.url }}</span>
       </a>
