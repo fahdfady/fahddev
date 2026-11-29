@@ -18,6 +18,10 @@ ogType: article
     </header>
     
     <h1 class="post-title">{{ title }}</h1>
+
+    {% if description and tags and "devlogs" in tags %}
+    <p class="post-subtitle">{{ description }}</p>
+    {% endif %}
     
     <div class="post-content">
       {{ content | safe }}
