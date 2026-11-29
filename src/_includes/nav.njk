@@ -1,5 +1,5 @@
 <header class="nav-header">
-  <nav>
+  <nav aria-label="Primary">
     <ul class="nav-list">
       <li><a href="/" class="nav-link">Fahd</a></li>
       <li><a href="/blog/" class="nav-link">Blog</a></li>
@@ -18,4 +18,55 @@
       </li>
     </ul>
   </nav>
+
+  <div class="theme-switcher" data-theme-switcher>
+    <button
+      type="button"
+      class="theme-toggle"
+      id="theme-toggle"
+      aria-label="Theme: Light. Click to cycle; right-click for options."
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls="theme-menu"
+      aria-keyshortcuts="Shift+F10"
+      title="Theme: Light · Click to cycle · Right-click for options"
+    >
+      <span class="theme-toggle-icon" aria-hidden="true">
+        <svg class="theme-icon theme-icon--light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon--dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="theme-icon theme-icon--rust" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+      </span>
+    </button>
+
+    <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden>
+      <li role="none">
+        <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="light" aria-checked="true">
+          <span class="theme-option-check" aria-hidden="true">✓</span>
+          <span class="theme-option-label">Light</span>
+        </button>
+      </li>
+      <li role="none">
+        <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="dark" aria-checked="false">
+          <span class="theme-option-check" aria-hidden="true">✓</span>
+          <span class="theme-option-label">Dark</span>
+        </button>
+      </li>
+      <li role="none">
+        <button type="button" class="theme-option" role="menuitemradio" data-theme-choice="rust" aria-checked="false">
+          <span class="theme-option-check" aria-hidden="true">✓</span>
+          <span class="theme-option-label">Rust</span>
+        </button>
+      </li>
+    </ul>
+
+    <span class="visually-hidden" role="status" aria-live="polite" data-theme-status></span>
+  </div>
 </header>
