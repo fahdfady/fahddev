@@ -1,4 +1,7 @@
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
 
 module.exports = function (eleventyConfig) {
     const externalBlogs = require("./src/_data/externalBlogs.json");
@@ -30,6 +33,17 @@ module.exports = function (eleventyConfig) {
             .process(content);
 
         return String(file);
+    });
+
+    // Cache-busting hash for static assets
+    eleventyConfig.addFilter("assetHash", (assetPath) => {
+        try {
+            const relativePath = String(assetPath).replace(/^\/+/, "");
+            const file = fs.readFileSync(path.join("src", relativePath));
+            return crypto.createHash("sha256").update(file).digest("hex").slice(0, 10);
+        } catch (error) {
+            return "1";
+        }
     });
 
     // Date formatting filter
