@@ -24,6 +24,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -82,15 +84,18 @@ a:hover {
 
 .nav-list {
   display: flex;
-  gap: 1.75rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
   list-style: none;
   padding-top: 0.5rem;
   padding-bottom: 0.125rem;
 }
 
 .nav-link {
+  display: inline-block;
   font-size: 1.25rem;
   text-decoration-color: transparent;
+  white-space: nowrap;
 }
 
 .nav-icon {
@@ -102,6 +107,29 @@ a:hover {
 
 .nav-link:hover {
   background-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .nav-list {
+    gap: 0.25rem 0.625rem;
+  }
+
+  .nav-link {
+    font-size: 1rem;
+  }
+
+  .nav-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .info-list {
+    font-size: 1rem;
+  }
 }
 
 /* Main Content */
@@ -164,6 +192,10 @@ main {
 .info-item a.bold-blue {
   font-weight: 700;
   color: #1e40af;
+}
+
+.info-item a {
+  overflow-wrap: anywhere;
 }
 
 /* About Section */
@@ -375,6 +407,10 @@ main {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
+}
+
+.home-lists-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -678,6 +714,7 @@ main {
 .post-content {
   font-size: 1.125rem;
   line-height: 1.8;
+  overflow-wrap: break-word;
 }
 
 .post-content h2 {
@@ -803,6 +840,35 @@ main {
 .post-content ol {
   margin-left: 1.5rem;
   margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .blog-post {
+    padding: 1.5rem 0;
+  }
+
+  .post-title {
+    font-size: 1.875rem;
+    line-height: 1.25;
+  }
+
+  .post-content {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .post-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .post-content h3 {
+    font-size: 1.25rem;
+  }
+
+  .post-content pre {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
 }
 
 /* Fullscreen image lightbox */
