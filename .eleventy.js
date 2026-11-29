@@ -39,7 +39,7 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addFilter("assetHash", (assetPath) => {
         try {
             const relativePath = String(assetPath).replace(/^\/+/, "");
-            const file = fs.readFileSync(path.join("src", relativePath));
+            const file = fs.readFileSync(path.join(__dirname, "src", relativePath));
             return crypto.createHash("sha256").update(file).digest("hex").slice(0, 10);
         } catch (error) {
             return "1";
