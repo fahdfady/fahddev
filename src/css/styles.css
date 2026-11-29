@@ -767,6 +767,15 @@ html[data-theme="dark"] img.info-icon {
   flex-shrink: 0;
 }
 
+.bookmark-description {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: inherit;
+  opacity: 0.7;
+}
+
 .bookmark-url {
   font-size: 0.8125rem;
   color: var(--muted-foreground);

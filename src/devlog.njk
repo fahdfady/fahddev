@@ -26,6 +26,9 @@ description: My devlog documenting my journey building and contributing to open 
           {{ post.data.title }}
           {% if post.data.external %}{% include "icons/external-link.njk" %}{% endif %}
         </span>
+        {% if post.data.description %}
+        <span class="bookmark-description">{{ post.data.description }}</span>
+        {% endif %}
         {% if post.data.date and post.data.source %}
         <span class="bookmark-url">{{ post.data.date | dateFormat }} - {{ post.data.source }} - {{ post.url }}</span>
         {% elif post.data.date %}
