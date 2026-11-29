@@ -1022,10 +1022,12 @@ html[data-theme="dark"] img.info-icon {
 .post-content pre {
   background-color: var(--code-bg);
   color: var(--code-fg);
-  padding: 1rem;
+  padding: 4px;
   border-radius: 0.5rem;
   overflow-x: auto;
   margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .post-content code {
@@ -1151,8 +1153,8 @@ html[data-theme="dark"] img.info-icon {
   }
 
   .post-content pre {
-    padding: 0.75rem;
-    font-size: 0.85rem;
+    padding: 4px;
+    font-size: 0.875rem;
   }
 }
 
